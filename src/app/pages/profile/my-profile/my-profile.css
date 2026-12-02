@@ -1,0 +1,108 @@
+/* კომპონენტი ავსებს კონტეინერის მთელ სიგანეს */
+:host {
+  display: block;
+}
+
+/* ===== სათაური ===== */
+.profile-title {
+  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #f0e6c8;
+}
+
+.profile-subtitle {
+  margin-bottom: 32px;
+  font-size: 13px;
+  color: #8a7f65;
+}
+
+/* ===== ველები: ლეიბლი ზემოთ, ინფუთი ქვემოთ ===== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #8a7f65;
+}
+
+.form-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  background: #111827;
+  border: 1px solid #2a3350;
+  border-radius: 8px;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  color: #f0e6c8;
+  transition: border-color 0.3s;
+  color-scheme: dark; /* კალენდრის ხატულა და ფანჯარა ბნელ თემაში */
+}
+
+.form-input::placeholder {
+  color: #4a5068;
+}
+
+.form-input:hover,
+.form-input:focus {
+  border-color: #c9a84c;
+}
+
+/* სახელი და გვარი გვერდიგვერდ */
+.name-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ===== შენახვის ღილაკი ===== */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.save-btn {
+  height: 44px;
+  padding: 0 24px;
+  background: #c9a84c;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0a0e1a;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(201, 168, 76, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ჰოვერი: ღილაკი ღიავდება, ჩრდილი დიდდება და ძლიერდება, ღილაკი ოდნავ ზემოთ იწევს */
+.save-btn:hover {
+  background: #d4b568;
+  box-shadow: 0 6px 20px rgba(201, 168, 76, 0.45);
+  transform: translateY(-1px);
+}
+
+/* ===== რესპონსიულობა ===== */
+
+/* 640px: სახელი და გვარი ერთმანეთის ქვეშ */
+@media (max-width: 640px) {
+  .name-inputs {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field-error {
+  color: #ff6b6b;
+  font-size: 13px;
+  margin-top: 6px;
+}

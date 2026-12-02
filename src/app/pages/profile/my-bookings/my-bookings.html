@@ -1,0 +1,95 @@
+<div class="my-bookings-wrapper">
+  <!-- ===== სათაური ===== -->
+  <h2 class="bookings-title">My Bookings</h2>
+  <p class="bookings-subtitle">View and manage all your train reservations.</p>
+
+  <!-- ===== ფილტრი თარიღებით (1100px-ის ქვემოთ ელემენტები ერთმანეთის ქვეშ ლაგდება) ===== -->
+  <div class="bookings-filter">
+    <div class="filter-group">
+      <label class="filter-label" for="from-date">FROM DATE</label>
+      <input #fromDate id="from-date" class="filter-input" type="date" />
+    </div>
+    <div class="filter-group">
+      <label class="filter-label" for="to-date">TO DATE</label>
+      <input #toDate id="to-date" class="filter-input" type="date" />
+    </div>
+    <div class="filter-actions">
+      <button class="filter-btn" type="button" (click)="filter(fromDate.value, toDate.value)">
+        Filter
+      </button>
+      <button
+        class="clear-btn"
+        type="button"
+        (click)="fromDate.value = ''; toDate.value = ''; loadAll()"
+      >
+        Clear
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== ჩატვირთვა ===== -->
+  @if (loading()) {
+    <div class="bookings-loading">
+      <span class="spinner"></span>
+    </div>
+  } @else {
+    <!-- ===== ჯავშნების სია ===== -->
+    @for (item of bookings(); track item.id) {
+      <div class="booking-card">
+        <div class="booking-main">
+          <!-- მარცხენა: მარშრუტი და მატარებელი -->
+          <div class="booking-left">
+            <div class="booking-route">
+              <span class="booking-station">{{ item.origin }}</span>
+              <span class="booking-arrow">→</span>
+              <span class="booking-station">{{ item.destination }}</span>
+            </div>
+            <p class="booking-meta">
+              <strong>{{ item.trainName }} #{{ item.trainNumber }}</strong>
+              · {{ formatTime(item.departureTime) }} · {{ item.travelDate | date: 'MMM d, y' }}
+            </p>
+          </div>
+
+          <!-- მარჯვენა: კლასი, ადგილი, ფასი და ღილაკები -->
+          <div class="booking-right">
+            <span class="booking-badge">{{ item.coachClass }}</span>
+            <span class="booking-seat"
+              ><strong>Seat {{ item.seatNumber }}</strong></span
+            >
+            <span class="booking-coach">Coach {{ item.coachNumber }}</span>
+            <span class="booking-price">${{ item.price }}</span>
+            <a class="details-btn" [routerLink]="['/profile/my-bookings', item.id]">Details</a>
+            <button class="delete-btn" type="button" (click)="delete(item)">Delete</button>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <!-- ===== ცარიელი მდგომარეობა: ჩანს მაშინ, როცა ჯავშნები არ არის ===== -->
+      <div class="empty-state">
+        <div class="calendar-svg">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect
+              x="3"
+              y="4"
+              width="18"
+              height="18"
+              rx="2"
+              stroke="currentColor"
+              stroke-width="1.5"
+            ></rect>
+            <path
+              d="M16 2v4M8 2v4M3 10h18"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            ></path>
+          </svg>
+        </div>
+        <h3 class="empty-title">No bookings yet</h3>
+        <p class="empty-text">When you book a train, your reservations will appear here.</p>
+        <!-- ბმული გადადის მატარებლების გვერდზე -->
+        <a class="browse-btn" routerLink="/trains">Browse Trains</a>
+      </div>
+    }
+  }
+</div>

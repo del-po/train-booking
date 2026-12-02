@@ -1,0 +1,277 @@
+<!-- მარცხენა მხარე -->
+<div class="register-left">
+  <!-- ლოგო -->
+  <div class="register-logo">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="40"
+      height="40"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+    </svg>
+  </div>
+
+  <h1 class="register-title">STEP TRAINS</h1>
+  <p class="register-description">
+    Your trusted platform for booking train tickets across the country.
+  </p>
+
+  <!-- უპირატესობების სია -->
+  <div class="register-features">
+    <!-- მარტივი დაჯავშნა -->
+    <div class="feature">
+      <div class="feature-icon">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <div class="feature-text">
+        <span class="feature-title">Easy Booking</span>
+        <span class="feature-subtitle">Book your train tickets in just a few clicks</span>
+      </div>
+    </div>
+
+    <!-- მყისიერი დადასტურება -->
+    <div class="feature">
+      <div class="feature-icon">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+        </svg>
+      </div>
+      <div class="feature-text">
+        <span class="feature-title">Instant Confirmation</span>
+        <span class="feature-subtitle">Get your tickets confirmed right away</span>
+      </div>
+    </div>
+
+    <!-- უსაფრთხო გადახდა -->
+    <div class="feature">
+      <div class="feature-icon">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+      </div>
+      <div class="feature-text">
+        <span class="feature-title">Secure Payments</span>
+        <span class="feature-subtitle">Your payment information is always protected</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- მარჯვენა მხარე -->
+<div class="register-right">
+  <!-- ზედა ნაწილი: იკონი და სათაური -->
+  <div class="register-icon">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="32"
+      height="32"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+      <circle cx="12" cy="7" r="4"></circle>
+    </svg>
+  </div>
+
+  <h2 class="register-heading">Create your account</h2>
+  <p class="register-subtitle">Join thousands of travelers today</p>
+
+  <!-- რეგისტრაციის ფორმა: დაკავშირებულია registerForm-თან (TS ფაილში) -->
+  <form class="register-form" [formGroup]="registerForm" (ngSubmit)="sendRegisterDetails()">
+    <!-- სახელი და გვარი ერთ ხაზზე -->
+    <div class="name-row">
+      <!-- სახელი -->
+      <div class="input-group">
+        <svg
+          class="input-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <input
+          type="text"
+          class="register-input"
+          placeholder="First name"
+          formControlName="firstName"
+        />
+      </div>
+
+      <!-- გვარი -->
+      <div class="input-group">
+        <svg
+          class="input-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <input
+          type="text"
+          class="register-input"
+          placeholder="Last name"
+          formControlName="lastName"
+        />
+      </div>
+    </div>
+
+    <!-- სახელისა და გვარის შეცდომები -->
+    @if (showError('firstName')) {
+      <p class="register-error">First name is required.</p>
+    }
+    @if (showError('lastName')) {
+      <p class="register-error">Last name is required.</p>
+    }
+
+    <!-- ელ. ფოსტა -->
+    <div class="input-group">
+      <svg
+        class="input-icon"
+        xmlns="http://www.w3.org/2000/svg"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+      </svg>
+      <input
+        type="email"
+        class="register-input"
+        placeholder="Email address"
+        formControlName="email"
+      />
+    </div>
+    @if (showError('email')) {
+      <p class="register-error">Please enter a valid email address.</p>
+    }
+
+    <!-- პაროლი -->
+    <div class="input-group">
+      <svg
+        class="input-icon"
+        xmlns="http://www.w3.org/2000/svg"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      <input
+        type="password"
+        class="register-input"
+        placeholder="Password (min. 8 characters)"
+        formControlName="password"
+      />
+    </div>
+    @if (showError('password')) {
+      <p class="register-error">
+        Password needs 8+ characters, an uppercase letter, a digit and a special character.
+      </p>
+    }
+
+    <!-- რეგისტრაციის ღილაკი -->
+    <button type="submit" class="create-account" [disabled]="loading()">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+        <polyline points="10 17 15 12 10 7"></polyline>
+        <line x1="15" y1="12" x2="3" y2="12"></line>
+      </svg>
+      Create Account
+    </button>
+  </form>
+
+  <!-- შესვლის ბმული -->
+  <p class="register-footer">
+    Already have an account?
+    <a routerLink="/auth/login" class="login-link">Sign in</a>
+  </p>
+
+  <!-- ჩატვირთვის ფენა: ჩანს მხოლოდ მაშინ, როცა loading() არის true -->
+  @if (loading()) {
+    <div class="loading-overlay">
+      <span class="spinner"></span>
+      <p>Creating account...</p>
+    </div>
+  }
+</div>

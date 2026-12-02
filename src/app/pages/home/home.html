@@ -1,0 +1,190 @@
+<app-header></app-header>
+
+<main class="home">
+  <!-- ===== ჰერო სექცია: თეგი, სათაური, ქვესათაური, ძიება ===== -->
+  <section class="hero">
+    <div class="hero-tag">STEP TRAINS</div>
+    <h1 class="hero-title">Travel Smarter,<br />Journey Farther</h1>
+    <p class="hero-subtitle">Search thousands of train routes and book your seats in seconds.</p>
+
+    <!-- ძიების ველი (768px-ის ქვემოთ ელემენტები ლაგდება ვერტიკალურად) -->
+    <div class="hero-search">
+      <div class="search-from">
+        <label class="search-label" for="from">FROM</label>
+        <input
+          id="from"
+          class="search-input"
+          type="text"
+          placeholder="Origin city or station"
+          #from
+        />
+      </div>
+
+      <div class="search-arrow">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M5 12h14M13 6l6 6-6 6"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+        </svg>
+      </div>
+
+      <div class="search-to">
+        <label class="search-label" for="to">TO</label>
+        <input
+          id="to"
+          class="search-input"
+          type="text"
+          placeholder="Destination city or station"
+          #to
+        />
+      </div>
+
+      <button class="search-btn" type="button" (click)="homeSearch(from.value, to.value)">
+        <span class="search-btn-svg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.5"></circle>
+            <path
+              d="M21 21l-4.35-4.35"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            ></path>
+          </svg>
+        </span>
+        Search
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== ბარათები (1024px-ზე 2x2, 640px-ზე 1 სვეტი) ===== -->
+  <section class="hero-cards">
+    <div class="hero-card multiple-classes">
+      <div class="hero-card-svg">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M12 2L2 7l10 5 10-5-10-5z"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          ></path>
+          <path
+            d="M2 17l10 5 10-5"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          ></path>
+          <path
+            d="M2 12l10 5 10-5"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          ></path>
+        </svg>
+      </div>
+      <h3 class="hero-card-title">Multiple Classes</h3>
+      <p class="hero-card-text">
+        Choose from First, Business, or Second class coaches on every train.
+      </p>
+    </div>
+
+    <div class="hero-card flexible-dates">
+      <div class="hero-card-svg">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <rect
+            x="3"
+            y="4"
+            width="18"
+            height="18"
+            rx="2"
+            stroke="currentColor"
+            stroke-width="1.5"
+          ></rect>
+          <path
+            d="M16 2v4M8 2v4M3 10h18"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          ></path>
+        </svg>
+      </div>
+      <h3 class="hero-card-title">Flexible Dates</h3>
+      <p class="hero-card-text">
+        Pick any future travel date when booking — change it anytime before departure.
+      </p>
+    </div>
+
+    <div class="hero-card choose-your-seat">
+      <div class="hero-card-svg">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M20 12V22H4V12"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          ></path>
+          <path
+            d="M22 7H2v5h20V7z"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          ></path>
+          <path
+            d="M12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          ></path>
+        </svg>
+      </div>
+      <h3 class="hero-card-title">Choose Your Seat</h3>
+      <p class="hero-card-text">Pick the exact seat you want from a live map of available seats.</p>
+    </div>
+
+    <div class="hero-card instant-confirmation">
+      <div class="hero-card-svg">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M9 12l2 2 4-4"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"></circle>
+        </svg>
+      </div>
+      <h3 class="hero-card-title">Instant Confirmation</h3>
+      <p class="hero-card-text">
+        Your booking is confirmed immediately. View and manage all trips in your profile.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== დაჯავშნის ბლოკი (457px-ის ქვემოთ ღილაკები ვერტიკალურად) ===== -->
+  <section class="hero-booking">
+    <h2 class="hero-booking-title">Ready to book your journey?</h2>
+    <p class="hero-booking-text">
+      Browse all available trains and schedules, then choose your seat.
+    </p>
+    <div class="hero-booking-buttons">
+      <button class="hero-booking-trains" type="button" routerLink="/trains">Browse Trains</button>
+
+      <!-- შესულ მომხმარებელს ვაჩვენებთ My Bookings-ს, დანარჩენებს: Create Account -->
+      @if (auth.isLoggedIn()) {
+        <button class="hero-my-booking" type="button" routerLink="/profile/my-bookings">
+          My Bookings
+        </button>
+      } @else {
+        <button class="hero-my-booking" type="button" routerLink="/auth/register">
+          Create Account
+        </button>
+      }
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>

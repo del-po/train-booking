@@ -1,0 +1,166 @@
+/* მთლიანი გვერდის ფონი */
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: #0d1226;
+}
+
+.profile-wrapper {
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 32px 24px 96px;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans',
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* ===== განლაგება: მარცხნივ ბარათი (280px), მარჯვნივ გვერდის შიგთავსი ===== */
+.profile-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* ===== მარცხენა ბარათი ===== */
+.profile-sidebar {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  background: #131929;
+  border: 1px solid #1e2840;
+  border-radius: 16px;
+  position: sticky;
+  top: 104px;
+}
+
+/* მომხმარებლის ინფორმაცია, ქვემოთ გამყოფი ხაზით */
+.sidebar-user {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #1e2840;
+  text-align: center;
+}
+
+/* მრგვალი ავატარი ინიციალებით */
+.sidebar-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #d4b568, #a8872e);
+  border-radius: 50%;
+}
+
+.avatar-initials {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0a0e1a;
+}
+
+.sidebar-name {
+  margin-bottom: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #f0e6c8;
+}
+
+.sidebar-email {
+  font-size: 13px;
+  color: #8a7f65;
+  word-break: break-all;
+}
+
+/* ===== ნავიგაციის ბმულები ===== */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #8a7f65;
+  text-decoration: none;
+  transition:
+    color 0.3s,
+    background 0.3s;
+}
+
+.nav-link svg,
+.sign-out-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* აქტიური (არჩეული) ბმული */
+.nav-link.active {
+  color: #c9a84c;
+  background: #c9a84c14;
+}
+
+/* ჰოვერი - აქტიურ ბმულზეც იგივე ფერები */
+.nav-link:hover,
+.nav-link.active:hover {
+  color: #f0e6c8;
+  background: #1a2235;
+}
+
+/* ===== გასვლის ღილაკი ===== */
+.sign-out-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 10px 16px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e5484d;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.sign-out-btn:hover {
+  background: rgba(229, 72, 77, 0.08);
+}
+
+/* ===== მარჯვენა მხარე: გვერდების კონტეინერი ===== */
+.profile-content {
+  min-width: 0; /* გრიდში შიგთავსი არ გადის ჩარჩოდან */
+  padding: 40px;
+  background: #131929;
+  border: 1px solid #1e2840;
+  border-radius: 16px;
+}
+
+/* ===== რესპონსიულობა ===== */
+
+/* 768px: ბარათი ზემოთ, გვერდის შიგთავსი ქვემოთ */
+@media (max-width: 768px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-content {
+    padding: 24px;
+  }
+
+  .profile-sidebar {
+    position: static;
+  }
+}

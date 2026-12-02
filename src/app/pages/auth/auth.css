@@ -1,0 +1,46 @@
+/* router-outlet ტეგმა ბადეში ადგილი არ უნდა დაიკავოს */
+router-outlet {
+  display: none;
+}
+
+/* მთავარი კონტეინერი - ორი თანაბარი სვეტი, მარჯვენა მხარის ფონი */
+.auth {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  justify-items: center;
+  column-gap: 96px;
+  min-height: 100vh;
+  padding: 48px;
+  background: #0d1226;
+}
+
+/* მარცხენა ნახევრის ბადისებრი ფონი */
+.auth::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 50%;
+  z-index: -1;
+  background-color: #0a0a0f;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* 1024px-ზე და ქვემოთ - ერთი სვეტი, მარცხენა ფონი ქრება */
+@media (max-width: 1024px) {
+  .auth {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+
+  .auth::before {
+    display: none;
+  }
+}

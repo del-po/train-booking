@@ -1,0 +1,345 @@
+/* კომპონენტი ავსებს კონტეინერის მთელ სიგანეს */
+:host {
+  display: block;
+}
+
+/* ===== სათაური ===== */
+.bookings-title {
+  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #f0e6c8;
+}
+
+.bookings-subtitle {
+  margin-bottom: 32px;
+  font-size: 13px;
+  color: #8a7f65;
+}
+
+/* ===== ფილტრი: ორი თარიღი და ღილაკები ერთ რიგში ===== */
+.bookings-filter {
+  display: flex;
+  align-items: flex-end; /* ღილაკები ინფუთების ქვედა ხაზზე სწორდება */
+  gap: 16px;
+}
+
+.filter-group {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #b8a882;
+}
+
+.filter-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 16px;
+  background: #111827;
+  border: 1px solid #2a3350;
+  border-radius: 8px;
+  outline: none;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: #f0e6c8;
+  transition: border-color 0.3s;
+  color-scheme: dark; /* კალენდრის ხატულა და ფანჯარა ბნელ თემაში */
+}
+
+.filter-input:hover,
+.filter-input:focus {
+  border-color: #c9a84c;
+}
+
+/* Filter და Clear ღილაკები გვერდიგვერდ */
+.filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-btn {
+  height: 36px;
+  padding: 0 16px;
+  background: #c9a84c;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  color: #0a0e1a;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(201, 168, 76, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.filter-btn:hover {
+  background: #d4b568;
+  box-shadow: 0 6px 20px rgba(201, 168, 76, 0.45);
+  transform: translateY(-1px);
+}
+
+/* Clear ღილაკი - ფონის გარეშე */
+.clear-btn {
+  height: 36px;
+  padding: 0 16px;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  color: #b8a882;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.clear-btn:hover {
+  color: #f0e6c8;
+}
+
+/* ===== ცარიელი მდგომარეობა: ყველაფერი ცენტრში ===== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 96px 24px;
+  text-align: center;
+}
+
+.calendar-svg {
+  width: 48px;
+  height: 48px;
+  color: #8a7f65;
+}
+
+.calendar-svg svg {
+  width: 100%;
+  height: 100%;
+}
+
+.empty-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #b8a882;
+}
+
+.empty-text {
+  max-width: 320px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #8a7f65;
+}
+
+/* ბმული, რომელიც ღილაკივით გამოიყურება */
+.browse-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  margin-top: 12px;
+  padding: 0 24px;
+  background: #c9a84c;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0a0e1a;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(201, 168, 76, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.browse-btn:hover {
+  background: #d4b568;
+  box-shadow: 0 6px 20px rgba(201, 168, 76, 0.45);
+  transform: translateY(-1px);
+}
+
+/* ===== რესპონსიულობა ===== */
+
+/* 1100px: თარიღები და ღილაკები ერთმანეთის ქვეშ */
+@media (max-width: 1100px) {
+  .bookings-filter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* ===== ჯავშნის ბარათი ===== */
+.booking-card {
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #1a1f36;
+  margin-top: 16px;
+  overflow: hidden;
+}
+
+.booking-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px;
+}
+
+.booking-route {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.booking-station {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f5e6c8;
+}
+
+.booking-arrow {
+  color: #4b4b60;
+}
+
+.booking-meta {
+  font-size: 13px;
+  color: #a39b88;
+}
+
+.booking-meta strong {
+  color: #d4c4a0;
+}
+
+.booking-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.booking-badge {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(212, 167, 44, 0.12);
+  color: #d4a72c;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.booking-seat {
+  font-size: 13px;
+  color: #f5e6c8;
+}
+
+.booking-coach {
+  font-size: 13px;
+  color: #a39b88;
+}
+
+.booking-price {
+  font-size: 18px;
+  font-weight: 800;
+  color: #d4a72c;
+  margin: 0 8px;
+}
+
+.details-btn,
+.delete-btn {
+  padding: 9px 16px;
+  border-radius: 6px;
+  background: none;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.details-btn {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #f5e6c8;
+  text-decoration: none;
+}
+
+.details-btn:hover {
+  border-color: #d4a72c;
+}
+
+.delete-btn {
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  color: #ef4444;
+}
+
+.delete-btn:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* დეტალები */
+.booking-details {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 20px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.booking-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.booking-details span {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #a39b88;
+}
+
+.booking-details strong {
+  font-size: 14px;
+  color: #f5e6c8;
+}
+
+/* ჩატვირთვა */
+.bookings-loading {
+  display: flex;
+  justify-content: center;
+  padding: 48px 0;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #d4a72c;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* რესპონსივი */
+@media (max-width: 1100px) {
+  .booking-main {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .booking-right {
+    flex-wrap: wrap;
+  }
+
+  .booking-details {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -1,0 +1,294 @@
+.details-wrapper {
+  max-width: 1216px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+  min-height: 70vh;
+  color: #f5e6c8;
+}
+
+/* უკან დაბრუნება */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #a39b88;
+  font-size: 14px;
+  text-decoration: none;
+  margin-bottom: 24px;
+}
+
+.back-link:hover {
+  color: #d4a72c;
+}
+
+/* ===== ზედა ნაწილი ===== */
+.train-hero {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 56px;
+}
+
+.train-image {
+  width: 340px;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+.train-number {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #d4a72c;
+  margin-bottom: 12px;
+}
+
+.train-name {
+  font-size: 44px;
+  font-weight: 800;
+  color: #f5e6c8;
+  margin-bottom: 24px;
+}
+
+.train-stats {
+  display: flex;
+  gap: 32px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-label {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #a39b88;
+}
+
+.stat-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: #f5e6c8;
+}
+
+/* ===== ჩანართები ===== */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 32px;
+}
+
+.tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 16px 32px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #a39b88;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: #f5e6c8;
+}
+
+.tab.active {
+  color: #d4a72c;
+  border-bottom-color: #d4a72c;
+}
+
+/* ===== სიები ===== */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 32px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #161a2e;
+}
+
+.route {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.station {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f5e6c8;
+}
+
+.route-arrow {
+  color: #6b6b80;
+}
+
+.row-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.time {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #a39b88;
+}
+
+.book-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  background: #d4a72c;
+  color: #1a1a1a;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(212, 167, 44, 0.25);
+}
+
+.book-btn:hover {
+  background: #e0b84a;
+}
+
+/* "Sign in to book" ღილაკი (გამოსული მომხმარებლისთვის) */
+.signin-btn {
+  padding: 10px 20px;
+  border: 1px solid #2a3350;
+  border-radius: 6px;
+  background: transparent;
+  color: #b8a882;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.signin-btn:hover {
+  color: #c9a84c;
+  border-color: #c9a84c;
+}
+
+/* ვაგონები */
+.coach-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.coach-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f5e6c8;
+}
+
+.badge {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.badge-second {
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+}
+
+.badge-business {
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+}
+
+.badge-other {
+  background: rgba(20, 184, 166, 0.12);
+  color: #2dd4bf;
+}
+
+.seats {
+  font-size: 14px;
+  color: #a39b88;
+}
+
+.price {
+  font-size: 18px;
+  font-weight: 800;
+  color: #d4a72c;
+}
+
+/* ჩატვირთვა / ცარიელი */
+.state,
+.empty {
+  display: flex;
+  justify-content: center;
+  padding: 64px 0;
+  color: #a39b88;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #d4a72c;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== რესპონსივი ===== */
+@media (max-width: 768px) {
+  .train-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .train-image {
+    width: 100%;
+    height: 220px;
+  }
+
+  .train-name {
+    font-size: 32px;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .row-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .tab {
+    padding: 14px 20px;
+  }
+}

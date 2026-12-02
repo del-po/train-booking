@@ -1,0 +1,121 @@
+<div class="detail-wrapper">
+  <!-- უკან სიაზე -->
+  <a routerLink="/profile/my-bookings" class="back-link">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <line x1="19" y1="12" x2="5" y2="12"></line>
+      <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    Back to bookings
+  </a>
+
+  <!-- ჩატვირთვა -->
+  @if (loading()) {
+    <div class="state"><span class="spinner"></span></div>
+  }
+
+  @if (!loading() && !item()) {
+    <p class="state">Booking not found.</p>
+  }
+
+  @if (item(); as b) {
+    <!-- მატარებლის სურათი -->
+    @if (thumbnail()) {
+      <img class="thumbnail" [src]="thumbnail()" [alt]="b.trainName" />
+    }
+
+    <!-- მარშრუტი და ფასი -->
+    <div class="detail-header">
+      <div class="detail-route">
+        <span>{{ b.origin }}</span>
+        <svg
+          class="route-arrow"
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+        <span>{{ b.destination }}</span>
+      </div>
+      <span class="detail-price">${{ b.price }}</span>
+    </div>
+
+    <!-- ინფორმაცია -->
+    <div class="detail-rows">
+      <div class="detail-row">
+        <span>Train</span><strong>{{ b.trainName }} #{{ b.trainNumber }}</strong>
+      </div>
+      <div class="detail-row">
+        <span>Departure Time</span><strong>{{ formatTime(b.departureTime) }}</strong>
+      </div>
+      <div class="detail-row">
+        <span>Coach</span><strong>{{ b.coachNumber }} — {{ b.coachClass }}</strong>
+      </div>
+      <div class="detail-row">
+        <span>Ticket Price</span><strong>${{ b.price }}</strong>
+      </div>
+      <div class="detail-row">
+        <span>Seat</span><strong>{{ b.seatNumber }}</strong>
+      </div>
+      <div class="detail-row">
+        <span>Travel Date</span><strong>{{ b.travelDate | date: 'EEEE, MMMM d, y' }}</strong>
+      </div>
+      <div class="detail-row">
+        <span>Booked On</span><strong>{{ b.createdAt | date: 'EEEE, MMMM d, y' }}</strong>
+      </div>
+    </div>
+
+    <!-- თარიღის შეცვლის ბლოკი -->
+    @if (editing()) {
+      <div class="edit-box">
+        <h3 class="edit-title">Change Travel Date</h3>
+        <label class="edit-label" for="new-date">NEW TRAVEL DATE</label>
+        <input
+          #dateInput
+          id="new-date"
+          type="date"
+          class="edit-input"
+          [min]="today"
+          [value]="newDate()"
+          (change)="newDate.set(dateInput.value)"
+        />
+        <div class="edit-actions">
+          <button
+            type="button"
+            class="save-btn"
+            [disabled]="!newDate() || saving()"
+            (click)="saveDate()"
+          >
+            {{ saving() ? 'Saving...' : 'Save' }}
+          </button>
+          <button type="button" class="cancel-btn" (click)="cancelEdit()">Cancel</button>
+        </div>
+      </div>
+    }
+
+    <!-- ღილაკები -->
+    <div class="detail-actions">
+      @if (!editing()) {
+        <button type="button" class="change-btn" (click)="openEdit()">Change Date</button>
+      }
+      <button type="button" class="delete-btn" (click)="deleteBooking()">Delete Booking</button>
+    </div>
+  }
+</div>

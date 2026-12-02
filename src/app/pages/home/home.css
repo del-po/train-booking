@@ -1,0 +1,322 @@
+.home {
+  background-color: #0d1226;
+  background-image: radial-gradient(circle, rgba(201, 168, 76, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  padding-bottom: 96px;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans',
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* ===== ჰერო სექცია: ეკრანის სიმაღლეზე, შიგთავსი ცენტრში ===== */
+.hero {
+  min-height: calc(100vh - 72px); /* 72px - ჰედერის სიმაღლე */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  text-align: center;
+
+  /* რბილი ოქროსფერი ნათება ჰეროს ზედა ნაწილში, რომელიც ქვემოთ ქრება */
+  background-image: radial-gradient(
+    ellipse 100% 70% at 50% 0%,
+    rgba(201, 168, 76, 0.09),
+    transparent 70%
+  );
+}
+
+/* ჰეროს თეგი "STEP TRAINS" */
+.hero-tag {
+  margin: 0 0 24px;
+  padding: 4px 16px;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #c9a84c;
+}
+
+.hero-title {
+  margin: 0 0 24px;
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: #f0e6c8;
+}
+
+.hero-subtitle {
+  margin: 0 0 48px;
+  font-size: 16px;
+  color: #b8a882;
+}
+
+/* ===== ძიების ველი ===== */
+.hero-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 584px;
+  padding: 12px;
+  background: #131929;
+  border: 1px solid #2a3350;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.search-from,
+.search-to {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 4px 12px;
+}
+
+/* FROM / TO */
+.search-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #8a7f65;
+}
+
+/* ძიების ინფუთები - ფონის და ჩარჩოს გარეშე */
+.search-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: #f0e6c8;
+}
+
+.search-input::placeholder {
+  color: #5c5545;
+}
+
+.search-arrow {
+  display: flex;
+  margin-top: 16px;
+  color: #8a7f65;
+}
+
+/* ძიების ღილაკი - ჩრდილი აქვს ჰოვერის გარეშეც */
+.search-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 32px;
+  background: #c9a84c;
+  border: none;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0a0e1a;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(201, 168, 76, 0.3);
+  transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.search-btn:hover {
+  background: #d4b568;
+  box-shadow: 0 6px 20px rgba(201, 168, 76, 0.45);
+}
+
+.search-btn-svg {
+  display: flex;
+}
+
+/* ===== ბარათები ===== */
+.hero-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.hero-card {
+  padding: 32px;
+  background: #131929;
+  border: 1px solid #1f2740;
+  border-radius: 16px;
+  transition:
+    border-color 0.3s,
+    transform 0.3s;
+}
+
+/* მაუსის მიტანისას ბარათი ოდნავ მაღლა იწევს და ჩარჩო ოქროსფერდება */
+.hero-card:hover {
+  border-color: #c9a84c4d;
+  transform: translateY(-2px);
+}
+
+/* ბარათის აიქონის კვადრატული ფონი */
+.hero-card-svg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 24px;
+  background: #c9a84c14;
+  border-radius: 8px;
+  color: #c9a84c;
+}
+
+.hero-card-title {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #f0e6c8;
+}
+
+.hero-card-text {
+  font-size: 13px;
+  line-height: 1.75;
+  color: #8a7f65;
+}
+
+/* ===== დაჯავშნის ბლოკი ===== */
+.hero-booking {
+  max-width: 1200px;
+  height: 345.42px;
+  margin: 96px auto 0;
+  padding: 0 32px;
+  background: #131929;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: 24px;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ბლოკის დაშორება ეკრანის კიდეებიდან, როცა ეკრანი 1248px-ზე ვიწროა */
+@media (max-width: 1248px) {
+  .hero-booking {
+    margin-left: 24px;
+    margin-right: 24px;
+  }
+}
+
+.hero-booking-title {
+  margin-bottom: 16px;
+  font-size: 32px;
+  font-weight: 900;
+  color: #f0e6c8;
+}
+
+.hero-booking-text {
+  margin-bottom: 40px;
+  font-size: 16px;
+  color: #b8a882;
+}
+
+.hero-booking-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.hero-booking-trains,
+.hero-my-booking {
+  height: 52px;
+  padding: 0 32px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* მარცხენა ღილაკი - ოქროსფერი */
+.hero-booking-trains {
+  background: #c9a84c;
+  border: none;
+  color: #0a0e1a;
+  box-shadow: 0 4px 12px rgba(201, 168, 76, 0.2);
+}
+
+.hero-booking-trains:hover {
+  box-shadow: 0 6px 20px rgba(201, 168, 76, 0.45);
+  color: #40a9ff;
+  background: #d4b568;
+  transform: translateY(-1px);
+}
+
+/* მარჯვენა ღილაკი - გამჭვირვალე, ჩარჩოთი */
+.hero-my-booking {
+  background: transparent;
+  border: 1px solid #2a3350;
+  color: #b8a882;
+}
+
+.hero-my-booking:hover {
+  border-color: #c9a84c;
+}
+
+/* ===== რესპონსიულობა ===== */
+
+/* 1024px: ბარათები 2x2 */
+@media (max-width: 1024px) {
+  .hero-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 768px: ძიების ელემენტები ვერტიკალურად */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 48px;
+  }
+
+  .hero-search {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 460px;
+  }
+
+  .search-from,
+  .search-to {
+    padding: 12px;
+    text-align: center;
+  }
+
+  .search-input {
+    text-align: center;
+  }
+
+  .search-arrow {
+    display: none;
+  }
+
+  .search-btn {
+    width: 100%;
+  }
+}
+
+/* 640px: ბარათები ერთ სვეტად */
+@media (max-width: 640px) {
+  .hero-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 457px: დაჯავშნის ღილაკები ვერტიკალურად */
+@media (max-width: 457px) {
+  .hero-booking-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+}

@@ -1,0 +1,215 @@
+<app-header></app-header>
+
+<div class="book-wrapper">
+  <!-- უკან მატარებლებზე -->
+  <a routerLink="/trains" class="back-link">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <line x1="19" y1="12" x2="5" y2="12"></line>
+      <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    Back to trains
+  </a>
+
+  <!-- ===== სტეპერი: 1 COACH — 2 DATE — 3 SEATS — 4 CONFIRM ===== -->
+  <div class="stepper">
+    @for (name of steps; track name; let i = $index) {
+      <div class="step" [class.done]="step() > i + 1" [class.current]="step() === i + 1">
+        <span class="step-circle">{{ i + 1 }}</span>
+        <span class="step-name">{{ name }}</span>
+      </div>
+      @if (i < steps.length - 1) {
+        <div class="step-line" [class.done]="step() > i + 1"></div>
+      }
+    }
+  </div>
+
+  <!-- ===== მარშრუტის ზოლი ===== -->
+  @if (schedule(); as s) {
+    <div class="route-bar">
+      <span class="route-text">{{ s.origin }} → {{ s.destination }}</span>
+      <span class="route-time">{{ formatTime(s.departureTime) }}</span>
+    </div>
+  }
+
+  <!-- ===== ნაბიჯი 1: ვაგონის არჩევა ===== -->
+  @if (step() === 1) {
+    <section class="step-section">
+      <h2 class="section-title">Select a Coach</h2>
+      <p class="section-subtitle">Choose the class of coach you'd like to travel in.</p>
+
+      <div class="train-scroll">
+        <!-- წინა ლოკომოტივი -->
+        <img class="loco" src="/1.webp" alt="" aria-hidden="true" draggable="false" />
+
+        @for (coach of coaches(); track coach.id) {
+          <button
+            type="button"
+            class="coach-car"
+            [class.selected]="selectedCoach()?.id === coach.id"
+            (click)="chooseCoach(coach)"
+          >
+            <img class="coach-img" src="/2.webp" alt="" aria-hidden="true" draggable="false" />
+            <div class="coach-label">
+              <span class="coach-class">{{ coach.class }}</span>
+              <span class="coach-seats">{{ coach.seatCount }} seats</span>
+              <span class="coach-price">${{ coach.price }}</span>
+            </div>
+          </button>
+        }
+
+        <!-- უკანა ლოკომოტივი -->
+        <img class="loco" src="/3.webp" alt="" aria-hidden="true" draggable="false" />
+      </div>
+    </section>
+  }
+
+  <!-- ===== ნაბიჯი 2: თარიღი ===== -->
+  @if (step() === 2) {
+    <section class="step-section">
+      <button type="button" class="inner-back" (click)="goBack()">← Back to coaches</button>
+      <h2 class="section-title">Choose Travel Date</h2>
+      <p class="section-subtitle">
+        Coach {{ selectedCoach()?.number }} — {{ selectedCoach()?.class }} class
+      </p>
+
+      <label class="field-label" for="travel-date">TRAVEL DATE</label>
+      <input
+        #dateInput
+        id="travel-date"
+        type="date"
+        class="date-input"
+        [min]="today"
+        [value]="travelDate()"
+        (change)="setDate(dateInput.value)"
+      />
+
+      <div class="actions">
+        <button
+          type="button"
+          class="primary-btn"
+          [disabled]="!travelDate() || loading()"
+          (click)="continueToSeats()"
+        >
+          Continue to Seats
+        </button>
+      </div>
+    </section>
+  }
+
+  <!-- ===== ნაბიჯი 3: ადგილები ===== -->
+  @if (step() === 3) {
+    <section class="step-section">
+      <button type="button" class="inner-back" (click)="goBack()">← Back to date</button>
+      <h2 class="section-title">Select Seats</h2>
+      <p class="section-subtitle">
+        Coach {{ selectedCoach()?.number }} — {{ selectedCoach()?.class }} class •
+        {{ travelDate() }}
+      </p>
+
+      <div class="seat-map">
+        <div class="seat-map-header">
+          <span class="seat-map-coach">COACH {{ selectedCoach()?.number }}</span>
+          <span class="seat-map-class">{{ selectedCoach()?.class }}</span>
+        </div>
+
+        <!-- 4 სვეტი: 2 ადგილი, გასასვლელი, 2 ადგილი -->
+        <div class="seat-grid">
+          @for (seat of seats(); track seat.id; let i = $index) {
+            <button
+              type="button"
+              class="seat"
+              [class.selected]="isSelected(seat)"
+              [class.booked]="!seat.isAvailable"
+              [class.aisle]="i % 4 === 2"
+              [disabled]="!seat.isAvailable"
+              (click)="toggleSeat(seat)"
+            >
+              {{ seat.number }}
+            </button>
+          }
+        </div>
+
+        <div class="legend">
+          <span class="legend-item"><span class="seat-mini"></span>Available</span>
+          <span class="legend-item"><span class="seat-mini selected"></span>Selected</span>
+          <span class="legend-item"><span class="seat-mini booked"></span>Booked</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button
+          type="button"
+          class="primary-btn"
+          [disabled]="selectedSeats().length === 0"
+          (click)="step.set(4)"
+        >
+          Continue
+        </button>
+      </div>
+    </section>
+  }
+
+  <!-- ===== ნაბიჯი 4: დადასტურება ===== -->
+  @if (step() === 4) {
+    <section class="step-section">
+      <h2 class="section-title">Confirm Your Booking</h2>
+
+      <div class="summary">
+        <div class="summary-row">
+          <span>Route</span>
+          <strong>{{ schedule()?.origin }} → {{ schedule()?.destination }}</strong>
+        </div>
+        <div class="summary-row">
+          <span>Departure</span>
+          <strong>{{ formatTime(schedule()?.departureTime ?? '') }}</strong>
+        </div>
+        <div class="summary-row">
+          <span>Coach</span>
+          <strong>{{ selectedCoach()?.number }} — {{ selectedCoach()?.class }}</strong>
+        </div>
+        <div class="summary-row">
+          <span>Seats</span>
+          <strong>{{ seatNumbers() }}</strong>
+        </div>
+        <div class="summary-row">
+          <span>Travel Date</span>
+          <strong>{{ travelDate() }}</strong>
+        </div>
+        <div class="summary-row">
+          <span>Price per seat</span>
+          <strong>${{ selectedCoach()?.price }}</strong>
+        </div>
+        <div class="summary-row">
+          <span>Total price</span>
+          <strong class="total">${{ totalPrice() }}</strong>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="ghost-btn" (click)="goBack()">Go Back</button>
+        <button type="button" class="primary-btn" [disabled]="loading()" (click)="confirmBooking()">
+          Confirm Booking
+        </button>
+      </div>
+    </section>
+  }
+
+  <!-- ჩატვირთვის ფენა -->
+  @if (loading()) {
+    <div class="loading-overlay">
+      <span class="spinner"></span>
+    </div>
+  }
+</div>
+
+<app-footer></app-footer>

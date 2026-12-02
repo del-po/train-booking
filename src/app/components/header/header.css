@@ -1,0 +1,286 @@
+/* ჰედერი სქროლვისას ეკრანის ზედა ნაწილში რჩება */
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 100; /* ჰედერი ყოველთვის შიგთავსის ზემოთაა */
+}
+
+.header-wrapper {
+  position: relative;
+  z-index: 100;
+  box-sizing: border-box;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #1e2840;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(24px);
+
+  /* პადინგი ვერ დავამთხვიე ორიგინალ საიტს, ამიტომ შემდეგ ai-ს გავაკეთებინე ასეთი ფორმულა: ინარჩუნებს ელემენტებს ცენტრში 1200 px-ზე, მინიმალური გვერდითი პადინგი 24 px */
+
+  padding: 0 max(24px, calc((100% - 1200px) / 2));
+  background: rgba(
+    13,
+    18,
+    38,
+    0.95
+  ); /* სორსებში აჩვენებდა rgba-ს კოდს, ხოლო ისრით ჰოვერისას #0D1226F2 კოდს. როგორც მოვიძიე ისინი ერთი და იგივეა, ამიტომ rgba დავტოვე */
+
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans',
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* ===== ჰედერის ლოგო ===== */
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.2s;
+  cursor: pointer;
+}
+
+/* ლოგოზე მაუსის მიტანისას მთლიანი ლოგო ოდნავ ფერმკრთალდება */
+.header-logo:hover {
+  opacity: 0.85;
+}
+
+.logo-svg {
+  display: flex;
+  color: #c9a84c;
+}
+
+.logo-name {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #ffffff;
+}
+
+.logo-suffix {
+  margin-left: -3px;
+  font-size: 18px;
+  font-weight: 300;
+  letter-spacing: 2px;
+  color: #c9a84c;
+}
+
+/* ===== დესკტოპის ნავიგაცია ===== */
+.header-nav {
+  display: flex;
+  gap: 8px;
+}
+
+/* შეუსვლელი მომხმარებლისთვის ნავიგაცია ზუსტად ჰედერის შუაშია */
+.header-nav.centered {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.header-nav a {
+  position: relative;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #b8a882;
+  text-decoration: none;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+
+/* მაუსის მიტანისას ლინკს უჩნდება ფონი */
+.header-nav a:hover {
+  background: #c9a84c0f;
+}
+
+/* არააქტიურ ლინკზე მაუსის მიტანისას იცვლება ტექსტის ფერიც */
+.header-nav a:not(.active):hover {
+  color: #f0e6c8;
+}
+
+.header-nav a.active::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 2px;
+  height: 2px;
+  background: #c9a84c;
+}
+
+/* აქტიური ლინკის ფერი */
+.header-nav a.active {
+  color: #c9a84c;
+}
+
+/* ===== შესვლა / რეგისტრაცია (ჰედერის მარჯვენა მხარე) ===== */
+.header-auth {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sign-in-link {
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #b8a882;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.sign-in-link:hover {
+  color: #f0e6c8;
+}
+
+/* ოქროსფერი ღილაკი */
+.get-started-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 18px;
+  background: #c9a84c;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0a0e1a;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(201, 168, 76, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.get-started-btn:hover {
+  background: #d4b568;
+  box-shadow: 0 6px 20px rgba(201, 168, 76, 0.45);
+  transform: translateY(-1px);
+}
+
+/* ===== ბურგერ მენიუს ღილაკი ===== */
+.burger {
+  display: none;
+  position: relative;
+  width: 32px;
+  height: 24px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.burger span {
+  position: absolute;
+  left: 0;
+  width: 32px;
+  height: 2px;
+  background: #b8a882;
+  transition:
+    transform 0.25s,
+    opacity 0.25s,
+    top 0.25s,
+    background 0.25s;
+}
+
+.burger span:nth-child(1) {
+  top: 3px;
+}
+.burger span:nth-child(2) {
+  top: 11px;
+}
+.burger span:nth-child(3) {
+  top: 19px;
+}
+
+/* ბურგერ მენიუს გახსნისას ღილაკი გადაიქცევა X-ად: ზედა და ქვედა ხაზები ბრუნდება 45 გრადუსით, შუა ხაზი იმალება */
+.burger.open span {
+  background: #c9a84c;
+}
+.burger.open span:nth-child(1) {
+  top: 11px;
+  transform: rotate(45deg);
+}
+.burger.open span:nth-child(2) {
+  opacity: 0;
+}
+.burger.open span:nth-child(3) {
+  top: 11px;
+  transform: rotate(-45deg);
+}
+
+/* ===== მობილური მენიუ ===== */
+.mobile-menu {
+  display: none;
+  position: absolute;
+  top: 100%; /* მობილური მენიუ იწყება ზუსტად ჰედერის ქვემოთ */
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 32px;
+  background: #0d1226;
+  border-bottom: 1px solid #2a3350;
+}
+
+.mobile-menu a {
+  padding: 18px 16px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #b8a882;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.mobile-menu a:hover {
+  background: #b8a88214;
+}
+
+.mobile-menu a.active {
+  color: #c9a84c;
+  background: #c9a84c14;
+}
+
+.mobile-menu a.profile-link {
+  margin-left: 8px;
+  font-size: 13px;
+}
+
+/* Get Started მობილურ მენიუში: ოქროსფერი ღილაკი მთელ სიგანეზე */
+.mobile-menu a.mobile-get-started {
+  margin-top: 8px;
+  background: #c9a84c;
+  color: #0a0e1a;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(201, 168, 76, 0.3);
+}
+
+.mobile-menu a.mobile-get-started:hover {
+  background: #d4b568;
+}
+
+/* ===== რესპონსიულობა: 900px-ის ქვემოთ ===== */
+@media (max-width: 900px) {
+  .header-wrapper {
+    padding: 0 32px;
+  }
+
+  .header-nav,
+  .header-auth {
+    display: none;
+  }
+
+  .burger {
+    display: block;
+  }
+
+  .mobile-menu.open {
+    display: flex;
+  }
+}

@@ -1,0 +1,323 @@
+/* კომპონენტის გარსი "ქრება", რომ ორივე მხარე პირდაპირ auth-ის ბადეში ჩაჯდეს */
+:host {
+  display: contents;
+}
+
+/* ===== მარცხენა მხარე ===== */
+
+.login-left {
+  max-width: 520px;
+  text-align: center;
+}
+
+/* ლოგო */
+.login-logo {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #a8872e 0%, #e2c97e 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 32px rgba(201, 168, 76, 0.3);
+}
+
+.login-title {
+  margin-bottom: 24px;
+  font-size: 48px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.login-description {
+  margin-bottom: 48px;
+  font-size: 18px;
+  color: #4a4535;
+}
+
+/* სტატისტიკა */
+.login-stats {
+  display: flex;
+  justify-content: center;
+  gap: 64px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: 700;
+  color: #c9a84c;
+}
+
+.stat-label {
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #4a4535;
+}
+
+/* ===== მარჯვენა მხარე ===== */
+
+.login-right {
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+
+  position: relative;
+}
+
+/* იკონი ოქროსფერი ჩარჩოთი */
+.login-icon {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background:
+    linear-gradient(#111827, #111827) padding-box,
+    linear-gradient(135deg, #c9a84c, #e2c97e) border-box;
+  color: #c9a84c;
+}
+
+.login-heading {
+  margin-bottom: 12px;
+  font-size: 32px;
+  font-weight: 700;
+  color: #f0e6c8;
+}
+
+.login-subtitle {
+  margin-bottom: 32px;
+  font-size: 15px;
+  color: #b8a882;
+}
+
+/* ===== ფორმა ===== */
+
+.input-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.input-icon {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  color: #c9a84c;
+  pointer-events: none;
+}
+
+.login-input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px 0 48px;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: 8px;
+  background: #111827;
+  font-size: 15px;
+  color: #f0e6c8;
+  outline: none;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.login-input::placeholder {
+  color: #8a7f65;
+}
+
+/* ველზე მაუსის მიტანა */
+.login-input:hover {
+  border-color: rgba(201, 168, 76, 0.5);
+}
+
+/* ველში ჩაწერისას */
+.login-input:focus {
+  border-color: #c9a84c;
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.15);
+}
+
+/* დამახსოვრება და პაროლის აღდგენა */
+.login-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #b8a882;
+  cursor: pointer;
+}
+
+.remember-checkbox {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #4a4535;
+  border-radius: 3px;
+  background-color: transparent;
+  background-position: center;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  transition:
+    border-color 0.3s,
+    background-color 0.3s;
+}
+
+/* მაუსის მიტანისას ჩარჩო ნათდება */
+.remember:hover .remember-checkbox {
+  border-color: #c9a84c;
+}
+
+/* მონიშნული მდგომარეობა */
+.remember-checkbox:checked {
+  border-color: #c9a84c;
+  background-color: #c9a84c;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%230d1226' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+}
+
+.forgot-password {
+  font-size: 14px;
+  font-weight: 600;
+  color: #c9a84c;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.forgot-password:hover {
+  color: #e2c97e;
+}
+
+/* შესვლის ღილაკი */
+.sign-in {
+  width: 100%;
+  height: 60px;
+  border: none;
+  border-radius: 8px;
+  background: #c9a84c;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(201, 168, 76, 0.3);
+  transition:
+    background 0.3s,
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+/* მაუსის მიტანისას ღილაკი ნათდება და ოდნავ მაღლა იწევს */
+.sign-in:hover {
+  background: #d4b65c;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(201, 168, 76, 0.4);
+}
+
+/* ===== გამყოფი ხაზი ===== */
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 32px 0;
+  font-size: 13px;
+  color: #8a7f65;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(201, 168, 76, 0.15);
+}
+
+/* ===== რეგისტრაციის ბმული ===== */
+
+.login-footer {
+  font-size: 14px;
+  color: #b8a882;
+}
+
+.register-link {
+  font-weight: 600;
+  color: #c9a84c;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.register-link:hover {
+  color: #e2c97e;
+}
+
+/* ===== 1024px-ზე და ქვემოთ - მარცხენა მხარე იმალება ===== */
+
+@media (max-width: 1024px) {
+  .login-left {
+    display: none;
+  }
+
+  .login-heading {
+    font-size: 28px;
+  }
+}
+
+/* ველის შეცდომის ტექსტი */
+.field-error {
+  width: 100%;
+  color: #ff6b6b;
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+/* ღილაკი ჩატვირთვისას */
+.sign-in:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== ჩატვირთვის ფენა ===== */
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  z-index: 10;
+  color: #1e6fd9;
+  font-size: 14px;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(30, 111, 217, 0.25);
+  border-top-color: #1e6fd9;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

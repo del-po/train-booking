@@ -1,0 +1,462 @@
+.book-wrapper {
+  position: relative;
+  max-width: 1216px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  min-height: 70vh;
+  color: #f5e6c8;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #a39b88;
+  font-size: 14px;
+  text-decoration: none;
+  margin-bottom: 40px;
+}
+
+.back-link:hover {
+  color: #d4a72c;
+}
+
+/* ===== სტეპერი ===== */
+.stepper {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 56px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.step-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #4b4b60;
+}
+
+.step-name {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #4b4b60;
+}
+
+.step.current .step-circle {
+  border-color: #d4a72c;
+  color: #d4a72c;
+}
+
+.step.current .step-name {
+  color: #d4a72c;
+}
+
+.step.done .step-circle {
+  border-color: #14b8a6;
+  color: #14b8a6;
+}
+
+.step.done .step-name {
+  color: #14b8a6;
+}
+
+.step-line {
+  flex: 1;
+  height: 2px;
+  margin: 19px 8px 0;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.step-line.done {
+  background: #14b8a6;
+}
+
+/* ===== მარშრუტის ზოლი ===== */
+.route-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 32px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #161a2e;
+  margin-bottom: 48px;
+}
+
+.route-text {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.route-time {
+  font-size: 14px;
+  color: #a39b88;
+}
+
+/* ===== სექციები ===== */
+.inner-back {
+  background: none;
+  border: none;
+  color: #a39b88;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 24px;
+}
+
+.inner-back:hover {
+  color: #d4a72c;
+}
+
+.section-title {
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  font-size: 14px;
+  color: #a39b88;
+  margin-bottom: 32px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.primary-btn {
+  padding: 16px 32px;
+  border: none;
+  border-radius: 8px;
+  background: #d4a72c;
+  color: #1a1a1a;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(212, 167, 44, 0.25);
+}
+
+.primary-btn:hover {
+  background: #e0b84a;
+}
+
+.primary-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ghost-btn {
+  background: none;
+  border: none;
+  color: #d4b46a;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ===== ნაბიჯი 1: მატარებელი ===== */
+.train-scroll {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 40px 4px 24px;
+  scrollbar-width: none;
+}
+
+.train-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.loco {
+  height: 80px;
+  width: auto;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.coach-car {
+  position: relative;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.coach-car:hover {
+  transform: translateY(-4px);
+}
+
+.coach-img {
+  display: block;
+  height: 72px;
+  width: auto;
+  user-select: none;
+}
+
+/* ვაგონის ინფორმაცია (შუაში) */
+.coach-label {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 18px;
+  border-radius: 6px;
+  background: #13142e;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.coach-car.selected .coach-label {
+  border-color: #d4a72c;
+}
+
+.coach-class {
+  font-size: 12px;
+  font-weight: 700;
+  color: #818cf8;
+}
+
+.coach-seats {
+  font-size: 11px;
+  color: #a39b88;
+}
+
+.coach-price {
+  font-size: 13px;
+  font-weight: 800;
+  color: #d4a72c;
+}
+
+/* ===== ნაბიჯი 2: თარიღი ===== */
+.field-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #a39b88;
+  margin-bottom: 12px;
+}
+
+.date-input {
+  width: 100%;
+  height: 52px;
+  padding: 0 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #121329;
+  color: #f5e6c8;
+  font-size: 16px;
+  color-scheme: dark;
+  outline: none;
+}
+
+.date-input:focus {
+  border-color: #d4a72c;
+}
+
+/* ===== ნაბიჯი 3: ადგილები ===== */
+.seat-map {
+  width: 400px;
+  max-width: 100%;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #161a2e;
+  overflow: hidden;
+}
+
+.seat-map-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.seat-map-coach {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.seat-map-class {
+  font-size: 12px;
+  font-weight: 700;
+  color: #d4a72c;
+}
+
+.seat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 16px;
+}
+
+/* გასასვლელი მე-2 და მე-3 სვეტს შორის */
+.seat.aisle {
+  margin-left: 20px;
+}
+
+.seat {
+  height: 52px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, #2a2f4a 0%, #2a2f4a 30%, #1a1d33 30%);
+  color: #a39b88;
+  font-size: 11px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+  cursor: pointer;
+}
+
+.seat:hover:not(:disabled) {
+  border-color: rgba(212, 167, 44, 0.6);
+}
+
+.seat.selected {
+  border: 2px solid #d4a72c;
+  background: linear-gradient(180deg, #4a4220 0%, #4a4220 30%, #2a2a2a 30%);
+  color: #d4a72c;
+}
+
+.seat.booked {
+  border: 1px solid #e5484d;
+  background: linear-gradient(180deg, #7a1f24 0%, #7a1f24 30%, #4a1418 30%);
+  color: #ff8a8e;
+  cursor: not-allowed;
+}
+
+.legend {
+  display: flex;
+  gap: 20px;
+  padding: 12px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #a39b88;
+}
+
+.seat-mini {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, #2a2f4a 0%, #2a2f4a 30%, #1a1d33 30%);
+}
+
+.seat-mini.selected {
+  border: 2px solid #d4a72c;
+  background: linear-gradient(180deg, #d4a72c 0%, #d4a72c 30%, #2a2a2a 30%);
+}
+
+.seat-mini.booked {
+  border: 1px solid #e5484d;
+  background: linear-gradient(180deg, #e5484d 0%, #e5484d 30%, #4a1418 30%);
+}
+
+/* ===== ნაბიჯი 4: შეჯამება ===== */
+.summary {
+  padding: 16px 24px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #161a2e;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 14px;
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+.summary-row span {
+  color: #a39b88;
+}
+
+.summary-row strong {
+  color: #fff;
+  text-align: right;
+}
+
+.summary-row .total {
+  color: #d4a72c;
+  font-size: 18px;
+}
+
+/* ===== ჩატვირთვა ===== */
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 16, 41, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #d4a72c;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== რესპონსივი ===== */
+@media (max-width: 768px) {
+  .step-name {
+    display: none;
+  }
+
+  .route-bar {
+    padding: 16px 20px;
+  }
+
+  .actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}

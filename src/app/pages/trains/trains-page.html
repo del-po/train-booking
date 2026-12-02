@@ -1,0 +1,101 @@
+<app-header></app-header>
+
+<div class="trains-wrapper">
+  <!-- ===== გვერდის ზედა ტექსტი ===== -->
+  <div class="upper-text">
+    <p class="upper-tag">EXPLORE</p>
+    <h1 class="upper-title">Train Routes</h1>
+    <p class="upper-subtitle">Find trains by name, or filter by origin and destination.</p>
+  </div>
+
+  <div class="main">
+    <!-- ===== ფილტრები (768px-ის ქვემოთ ბარათების ზემოთ ლაგდება) ===== -->
+    <div class="filter">
+      <!-- ძიება მატარებლის ნომრით -->
+      <div class="search filter-card">
+        <p class="filter-title">SEARCH</p>
+        <div class="filter-group">
+          <label class="filter-label" for="train-number">TRAIN NUMBER</label>
+          <input
+            #trainNumber
+            id="train-number"
+            type="text"
+            class="train-number filter-input"
+            placeholder="e.g. Express, 42..."
+            [value]="searchText()"
+            (input)="searchTrainNumber(trainNumber.value)"
+          />
+        </div>
+        <button
+          class="search-btn filter-btn"
+          type="button"
+          (click)="searchTrainNumber(trainNumber.value)"
+        >
+          Search
+        </button>
+      </div>
+
+      <!-- ფილტრი მარშრუტით -->
+      <div class="apply-filter filter-card">
+        <p class="filter-title">FILTER BY ROUTE</p>
+        <div class="filter-group">
+          <label class="filter-label" for="from">FROM</label>
+          <select
+            #from
+            id="from"
+            class="from filter-input"
+            (change)="callGetFromStations(from.value)"
+          >
+            <option value="">Any origin</option>
+            <!-- სადგურები მოდის toStations სიგნალიდან (არჩეული დანიშნულების მიხედვით) -->
+            @for (station of toStations(); track station.id) {
+              <option [value]="station.id" [selected]="station.name === selectedOrigin()">
+                {{ station.name }}
+              </option>
+            }
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="to">TO</label>
+          <select #to id="to" class="to filter-input" (change)="callGetToStations(to.value)">
+            <option value="">Any destination</option>
+            <!-- სადგურები მოდის fromStations სიგნალიდან (არჩეული საწყისი სადგურის მიხედვით) -->
+            @for (station of fromStations(); track station.id) {
+              <option [value]="station.id" [selected]="station.name === selectedDestination()">
+                {{ station.name }}
+              </option>
+            }
+          </select>
+        </div>
+        <button
+          class="apply-filter-btn filter-btn"
+          type="button"
+          (click)="applyFilter(from.value, to.value)"
+        >
+          Apply Filter
+        </button>
+        <!-- ასუფთავებს სელექტებს, URL-ის პარამეტრებს და აბრუნებს ყველა მატარებელს -->
+        <button
+          class="clear-btn"
+          type="button"
+          (click)="trainNumber.value = ''; from.value = ''; to.value = ''; clearFilters()"
+        >
+          Clear
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== მატარებლების ბარათები ===== -->
+    <div class="train-cards">
+      <p class="card-counter">{{ trains().length }} trains found</p>
+      <!-- ბარათები იქმნება trains სიგნალიდან -->
+      <div class="cards">
+        @for (train of trains(); track train.id) {
+          <app-product-card [train]="train"></app-product-card>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

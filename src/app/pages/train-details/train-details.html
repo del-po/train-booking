@@ -1,0 +1,162 @@
+<app-header></app-header>
+
+<div class="details-wrapper">
+  <!-- უკან დაბრუნება -->
+  <a routerLink="/trains" class="back-link">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <line x1="19" y1="12" x2="5" y2="12"></line>
+      <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    Back to trains
+  </a>
+
+  <!-- ჩატვირთვა -->
+  @if (loading()) {
+    <div class="state">
+      <span class="spinner"></span>
+    </div>
+  }
+
+  <!-- მატარებელი ვერ მოიძებნა -->
+  @if (!loading() && !train()) {
+    <p class="state">Train not found.</p>
+  }
+
+  @if (train(); as t) {
+    <!-- ===== ზედა ნაწილი: სურათი და ინფორმაცია ===== -->
+    <div class="train-hero">
+      <img class="train-image" [src]="t.thumbnail" [alt]="t.name" />
+
+      <div class="train-info">
+        <p class="train-number">TRAIN #{{ t.number }}</p>
+        <h1 class="train-name">{{ t.name }}</h1>
+
+        <div class="train-stats">
+          <div class="stat">
+            <span class="stat-label">COACHES</span>
+            <span class="stat-value">{{ t.coachesCount }}</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">TOTAL SEATS</span>
+            <span class="stat-value">{{ t.totalSeats }}</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">SCHEDULES</span>
+            <span class="stat-value">{{ t.schedules.length }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ჩანართები ===== -->
+    <div class="tabs">
+      <button
+        type="button"
+        class="tab"
+        [class.active]="activeTab() === 'schedules'"
+        (click)="activeTab.set('schedules')"
+      >
+        Schedules ({{ t.schedules.length }})
+      </button>
+      <button
+        type="button"
+        class="tab"
+        [class.active]="activeTab() === 'coaches'"
+        (click)="activeTab.set('coaches')"
+      >
+        Coaches ({{ t.coaches.length }})
+      </button>
+    </div>
+
+    <!-- ===== განრიგები ===== -->
+    @if (activeTab() === 'schedules') {
+      <div class="list">
+        @for (schedule of t.schedules; track schedule.id) {
+          <div class="row">
+            <div class="route">
+              <span class="station">{{ schedule.origin }}</span>
+              <svg
+                class="route-arrow"
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+              <span class="station">{{ schedule.destination }}</span>
+            </div>
+
+            <div class="row-right">
+              <span class="time">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                {{ formatTime(schedule.departureTime) }}
+              </span>
+              @if (auth.isLoggedIn()) {
+                <button type="button" class="book-btn" (click)="book(schedule)">Book</button>
+              } @else {
+                <button type="button" class="signin-btn" routerLink="/auth/login">
+                  Sign in to book
+                </button>
+              }
+            </div>
+          </div>
+        } @empty {
+          <p class="empty">No schedules for this train.</p>
+        }
+      </div>
+    }
+
+    <!-- ===== ვაგონები ===== -->
+    @if (activeTab() === 'coaches') {
+      <div class="list">
+        @for (coach of t.coaches; track coach.id) {
+          <div class="row">
+            <div class="coach-left">
+              <span class="coach-name">Coach {{ coach.number }}</span>
+              <span [class]="'badge ' + classColor(coach.class)">{{ coach.class }}</span>
+            </div>
+
+            <div class="row-right">
+              <span class="seats">{{ coach.seatCount }} seats</span>
+              <span class="price">${{ coach.price }}</span>
+            </div>
+          </div>
+        } @empty {
+          <p class="empty">No coaches for this train.</p>
+        }
+      </div>
+    }
+  }
+</div>
+
+<app-footer></app-footer>

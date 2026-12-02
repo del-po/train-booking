@@ -1,0 +1,87 @@
+<form class="my-profile-wrapper" [formGroup]="profileForm" (ngSubmit)="save()">
+  <!-- ===== სათაური ===== -->
+  <h2 class="profile-title">Personal Information</h2>
+  <p class="profile-subtitle">Update your name, contact details and date of birth.</p>
+
+  <!-- სურათის ბმული -->
+  <div class="form-group">
+    <label class="form-label" for="picture-url">PICTURE URL</label>
+    <input
+      id="picture-url"
+      class="form-input"
+      type="url"
+      placeholder="https://"
+      formControlName="pictureUrl"
+    />
+    @if (showError('pictureUrl')) {
+      <p class="field-error">Picture URL must start with http:// or https://</p>
+    }
+  </div>
+
+  <!-- სახელი და გვარი ერთ რიგში (640px-ის ქვემოთ ერთმანეთის ქვეშ ლაგდება) -->
+  <div class="name-inputs">
+    <div class="form-group">
+      <label class="form-label" for="first-name">FIRST NAME</label>
+      <input id="first-name" class="form-input" type="text" formControlName="firstName" />
+      @if (showError('firstName')) {
+        <p class="field-error">First name is required.</p>
+      }
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="last-name">LAST NAME</label>
+      <input id="last-name" class="form-input" type="text" formControlName="lastName" />
+      @if (showError('lastName')) {
+        <p class="field-error">Last name is required.</p>
+      }
+    </div>
+  </div>
+
+  <!-- ელფოსტა -->
+  <div class="form-group">
+    <label class="form-label" for="email">EMAIL ADDRESS</label>
+    <input id="email" class="form-input" type="email" formControlName="email" />
+    @if (showError('email')) {
+      <p class="field-error">Please enter a valid email address.</p>
+    }
+  </div>
+
+  <!-- ტელეფონი -->
+  <div class="form-group">
+    <label class="form-label" for="phone">PHONE NUMBER</label>
+    <input
+      id="phone"
+      class="form-input"
+      type="tel"
+      placeholder="e.g. +995555123456"
+      formControlName="phoneNumber"
+    />
+    @if (showError('phoneNumber')) {
+      <p class="field-error">Phone number must have 7 to 15 digits, no spaces.</p>
+    }
+  </div>
+
+  <!-- მისამართი -->
+  <div class="form-group">
+    <label class="form-label" for="address">ADDRESS</label>
+    <input
+      id="address"
+      class="form-input"
+      type="text"
+      placeholder="Your address"
+      formControlName="address"
+    />
+  </div>
+
+  <!-- დაბადების თარიღი (type="date" ხსნის კალენდარს) -->
+  <div class="form-group">
+    <label class="form-label" for="birth-date">DATE OF BIRTH</label>
+    <input id="birth-date" class="form-input" type="date" formControlName="dateOfBirth" />
+  </div>
+
+  <!-- შენახვის ღილაკი მარჯვენა კუთხეში -->
+  <div class="form-actions">
+    <button class="save-btn" type="submit" [disabled]="saving()">
+      {{ saving() ? 'Saving...' : 'Save Changes' }}
+    </button>
+  </div>
+</form>

@@ -1,0 +1,201 @@
+/* მთლიანი გვერდის ფონი */
+:host {
+  display: block;
+  background-color: #0d1226;
+}
+
+.trains-wrapper {
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 64px 24px 96px;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans',
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* ===== ზედა ტექსტი, ქვემოთ გამყოფი ხაზით ===== */
+.upper-text {
+  padding-bottom: 48px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid #1e2840;
+}
+
+.upper-tag {
+  margin-bottom: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #c9a84c;
+}
+
+.upper-title {
+  margin-bottom: 12px;
+  font-size: 32px;
+  font-weight: 900;
+  color: #8a7f65;
+}
+
+.upper-subtitle {
+  font-size: 15px;
+  color: #8a7f65;
+}
+
+/* ===== მთავარი ნაწილი: მარცხნივ ფილტრები (280px), მარჯვნივ ბარათები ===== */
+.main {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* ===== ფილტრები ===== */
+.filter {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.filter-card {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  background: #131929;
+  border: 1px solid #1e2840;
+  border-radius: 16px;
+}
+
+.filter-title {
+  margin-bottom: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: #b8a882;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.filter-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #b8a882;
+}
+
+/* ინფუთი და სელექტები */
+.filter-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  background: #111827;
+  border: 1px solid #1e2840;
+  border-radius: 8px;
+  outline: none;
+  font-size: 13px;
+  color: #f0e6c8;
+  transition: border-color 0.3s;
+  color-scheme: dark; /* სელექტის ჩამოსაშლელი სია ბნელ თემაში */
+}
+
+.filter-input::placeholder {
+  color: #4a5068;
+}
+
+.filter-input:hover,
+.filter-input:focus {
+  border-color: #c9a84c;
+}
+
+/* სელექტის ოფციები */
+.filter-input option {
+  background: #111827;
+  color: #f0e6c8;
+}
+
+/* ოქროსფერი ღილაკები: Search, Apply Filter */
+.filter-btn {
+  height: 44px;
+  background: #c9a84c;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0a0e1a;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(201, 168, 76, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.filter-btn:hover {
+  background: #d4b568;
+  box-shadow: 0 6px 20px rgba(201, 168, 76, 0.45);
+  transform: translateY(-1px);
+}
+
+/* Clear ღილაკი - ფონის გარეშე */
+.clear-btn {
+  height: 44px;
+  margin-top: 8px;
+  background: transparent;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: #b8a882;
+  cursor: pointer;
+}
+
+/* ===== ბარათები ===== */
+.card-counter {
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: #8a7f65;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* ბარათის კომპონენტი ავსებს მისთვის განკუთვნილ ადგილს */
+.cards app-product-card {
+  display: block;
+}
+
+/* ===== რესპონსიულობა ===== */
+
+/* 1247px: ორი ბარათი რიგში */
+@media (max-width: 1247px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 951px: ერთი ბარათი რიგში */
+@media (max-width: 951px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 768px: ფილტრები ზემოთ, ბარათები ისევ ორი რიგში */
+@media (max-width: 768px) {
+  .main {
+    grid-template-columns: 1fr;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 639px: ერთი ბარათი რიგში */
+@media (max-width: 639px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}

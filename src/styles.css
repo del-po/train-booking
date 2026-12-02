@@ -1,1 +1,29 @@
-/* You can add global styles to this file, and also import other style files */
+/* ===== გლობალ რესეტი ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 420px-ის ქვემოთ საიტი აღარ იქნება რესპონსიული */
+/* მთელი საიტის ფონი - ჰედერის გამჭვირვალობაში თეთრი აღარ ჩანს */
+body {
+  min-width: 420px;
+  background-color: #0d1226;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans',
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* ღილაკები და ველები ბრაუზერის შრიფტს არ იღებენ თავისით, ამიტომ ვაიძულებთ */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* ელემენტებზე ფოკუსის კონტური აღარ ჩანს */
+*:focus {
+  outline: none;
+}

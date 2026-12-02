@@ -1,0 +1,100 @@
+/* ===== მატარებლის ბარათი ===== */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden; /* სურათის ზედა კუთხეები მომრგვალდება ბარათთან ერთად */
+  background: #131929;
+  border: 1px solid #1e2840;
+  border-radius: 16px;
+  cursor: pointer;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans',
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== სურათი ===== */
+.card-img {
+  height: 160px;
+}
+
+.card-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* სურათი ავსებს ბლოკს დამახინჯების გარეშე */
+}
+
+/* ===== ტექსტური ნაწილი ===== */
+.card-body {
+  padding: 16px 16px 0;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.card-id {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #8a7f65;
+}
+
+/* ვაგონების ბეჯი */
+.card-coaches {
+  padding: 3px 8px;
+  border-radius: 9999px;
+  background: #c9a84c1a;
+  font-size: 11px;
+  font-weight: 600;
+  color: #c9a84c;
+}
+
+.card-title {
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #f0e6c8;
+}
+
+.card-sits {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #8a7f65;
+}
+
+.sits-svg {
+  display: flex;
+}
+
+.sits-text {
+  font-size: 11px;
+}
+
+/* ===== ისარი: ბარათის ბოლოში, მარჯვნივ ===== */
+.card-arrow {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+  padding: 16px;
+  color: #4a5068;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== ჰოვერი ===== */
+.product-card:hover {
+  border-color: #1e2840;
+  transform: translateY(-2px);
+  border-color: #c9a84c4d;
+}
+
+/* ჰოვერისას ისარი ოქროსფერდება და 3px-ით მარჯვნივ იწევს */
+.product-card:hover .card-arrow {
+  color: #c9a84c;
+  transform: translateX(3px);
+}
